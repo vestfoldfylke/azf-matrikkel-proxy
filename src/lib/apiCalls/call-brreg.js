@@ -1,4 +1,4 @@
-const { brreg } = require("../../config");
+const { brreg } = require("../../config.js");
 const { logger } = require("@vestfoldfylke/loglady");
 
 const callBrreg = async (url) => {

@@ -1,5 +1,5 @@
-const getAccessToken = require("../get-entraid-token");
-const { freg } = require("../../config");
+const getAccessToken = require("../get-entraid-token.js");
+const { freg } = require("../../config.js");
 const { logger } = require("@vestfoldfylke/loglady");
 
 /**

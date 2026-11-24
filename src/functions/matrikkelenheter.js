@@ -1,9 +1,9 @@
 const { app } = require("@azure/functions");
 const { logger } = require("@vestfoldfylke/loglady");
 const Sjablong = require("@vtfk/sjablong"); // Replace placeholders in templates
-const { matrikkelApi } = require("../config");
-const { MatrikkelClient } = require("../lib/KartverketMatrikkelAPI/MatrikkelClient");
-const { getTemplate } = require("../lib/TemplateClient/TemplateClient");
+const { matrikkelApi } = require("../config.js");
+const { MatrikkelClient } = require("../lib/KartverketMatrikkelAPI/MatrikkelClient.js");
+const { getTemplate } = require("../lib/TemplateClient/TemplateClient.js");
 
 const matrikkelEnheter = async (req) => {
   logger.logConfig({

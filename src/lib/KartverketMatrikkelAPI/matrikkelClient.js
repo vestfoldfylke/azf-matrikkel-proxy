@@ -3,13 +3,13 @@ const Sjablong = require("@vtfk/sjablong"); // Replace placeholders in templates
 const prettifyXml = require("prettify-xml");
 const XmlReader = require("xml-reader"); // Reads XML in a format that can be used by xml-query for working with the data
 const xml2js = require("xml2js"); // For converting XML to JSON
-const { brregByOrgNr } = require("../apiCalls/call-brreg");
-const { fregBySSN } = require("../apiCalls/call-freg");
-const { cleanUpXML } = require("../helpers/cleanUpXML");
-const { flattenObject } = require("../helpers/flattenObject");
-const { loadAllFiles, findAllXsiTypesInXml, findElementTypeInOtherType } = require("../WSDLClient/WSDLClient");
-const { getTemplate } = require("../TemplateClient/TemplateClient");
-const { matrikkelApi } = require("../../config");
+const { brregByOrgNr } = require("../apiCalls/call-brreg.js");
+const { fregBySSN } = require("../apiCalls/call-freg.js");
+const { cleanUpXML } = require("../helpers/cleanUpXML.js");
+const { flattenObject } = require("../helpers/flattenObject.js");
+const { loadAllFiles, findAllXsiTypesInXml, findElementTypeInOtherType } = require("../WSDLClient/WSDLClient.js");
+const { getTemplate } = require("../TemplateClient/TemplateClient.js");
+const { matrikkelApi } = require("../../config.js");
 
 /**
  * A class for contacting the Matrikkel
@@ -25,8 +25,12 @@ class MatrikkelClient {
     this.baseurl = baseurl || matrikkelApi.MATRIKKELAPI_BASEURL;
     this.username = username || matrikkelApi.MATRIKKELAPI_USERNAME;
     this.password = password || matrikkelApi.MATRIKKELAPI_USERNAME;
-    if (!endpoint) throw new Error("Endpoint must be specified");
-    if (endpoint.startsWith("http")) throw new Error("Endpoint cannot be a complete url");
+    if (!endpoint) {
+      throw new Error("Endpoint must be specified");
+    }
+    if (endpoint.startsWith("http")) {
+      throw new Error("Endpoint cannot be a complete url");
+    }
     this.endpoint = this.baseurl + endpoint;
   }
 
@@ -86,9 +90,15 @@ class MatrikkelClient {
     // This will have to be done from top to bottom
     const brreg = {};
     async function updateJSON(parent, _parentKey, current, currentKey, schema, schemaKey, childIndex, level = 0) {
-      if (!current) return;
-      if (currentKey && currentKey === "brreg") return;
-      if (currentKey && currentKey === "dsf") return;
+      if (!current) {
+        return;
+      }
+      if (currentKey && currentKey === "brreg") {
+        return;
+      }
+      if (currentKey && currentKey === "dsf") {
+        return;
+      }
 
       // Check if the current property has a specified xsi:type, if so attempt to change to a matching schema
       let xsiType;
@@ -118,8 +128,9 @@ class MatrikkelClient {
       // Check if Brreg should be contacted
       if (xsiType && xsiType === "JuridiskPerson" && current.nummer) {
         // inspect(current);
-        if (brreg[current.nummer]) current.brreg = brreg[current.nummer];
-        else {
+        if (brreg[current.nummer]) {
+          current.brreg = brreg[current.nummer];
+        } else {
           try {
             const company = await brregByOrgNr(current.nummer);
             if (company) {
@@ -192,7 +203,9 @@ class MatrikkelClient {
         // Loop through all items in the response
         for (const key of childKeys) {
           const updatedData = await updateJSON(data, name, data[key], key, schema);
-          if (updatedData) jsonBody[i] = updatedData;
+          if (updatedData) {
+            jsonBody[i] = updatedData;
+          }
         }
       }
     }
@@ -226,7 +239,9 @@ class MatrikkelClient {
     const brreg = {};
     const freg = {};
     async function lightlyResolve(item, key, parent) {
-      if (!item) return;
+      if (!item) {
+        return;
+      }
       // Recursively check every child if array
       if (Array.isArray(item)) {
         for (let i = 0; i < item.length; i++) {
@@ -254,8 +269,9 @@ class MatrikkelClient {
 
         // Contact brreg and add information to the company
         if (type === "JuridiskPerson" && item.nummer) {
-          if (brreg[item.nummer]) parent[key].brreg = brreg[item.nummer];
-          else {
+          if (brreg[item.nummer]) {
+            parent[key].brreg = brreg[item.nummer];
+          } else {
             try {
               const company = await brregByOrgNr(item.nummer);
               if (company) {
@@ -265,15 +281,18 @@ class MatrikkelClient {
                 brreg[item.nummer] = company;
                 item.brreg = brreg[item.nummer];
               } else {
-                if (parent[key]) parent[key].avviklet = true;
+                if (parent[key]) {
+                  parent[key].avviklet = true;
+                }
               }
             } catch (err) {
               throw new Error(`Kunne ikke koble til Brønnøysund registeret\n${err.message}`);
             }
           }
         } else if (type === "FysiskPerson" && item.nummer) {
-          if (freg[item.nummer]) parent[key].freg = freg[item.nummer];
-          else {
+          if (freg[item.nummer]) {
+            parent[key].freg = freg[item.nummer];
+          } else {
             freg[item.nummer] = await fregBySSN(item.nummer, false, true);
             if (freg[item.nummer]) {
               // Get the owner from the cache
@@ -393,7 +412,9 @@ class MatrikkelClient {
         errorMessage = `The returned response from the Matrikkel API was invalid\r\nThe request might be unauthorized\r\n${responseBody}`;
       }
     });
-    if (errorMessage) throw new Error(errorMessage);
+    if (errorMessage) {
+      throw new Error(errorMessage);
+    }
 
     // Parse the XML and convert it to JSON
     cleanJSON = await xml2js.parseStringPromise(cleanJSON, { explicitArray: false });
@@ -408,8 +429,11 @@ class MatrikkelClient {
     if (req.query.get("resolve")) {
       const tmp = await this.resolveRequest(responseBody, cleanJSON);
 
-      if (tmp) responseBody = tmp;
-      else responseBody = cleanJSON;
+      if (tmp) {
+        responseBody = tmp;
+      } else {
+        responseBody = cleanJSON;
+      }
     } else {
       cleanJSON = await this.lightlyResolveRequest(responseBody, cleanJSON);
       responseBody = cleanJSON;
@@ -462,8 +486,11 @@ class MatrikkelClient {
 
         if (Array.isArray(response.return.item)) {
           response.return.item.forEach((item) => {
-            if (item.value && Object.keys(item).length === 1) items.push(item.value);
-            else items.push(item);
+            if (item.value && Object.keys(item).length === 1) {
+              items.push(item.value);
+            } else {
+              items.push(item);
+            }
           });
           continue;
         }
