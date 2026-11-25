@@ -1,3 +1,5 @@
+import type { XmlJsonObject } from "./xmlJson.js";
+
 export type Coordinate = number | string;
 
 export type PolygonPoint = [Coordinate, Coordinate, ...Coordinate[]];
@@ -45,6 +47,11 @@ export type NamespaceReference = {
 
 export type SchemaNode = {
   [key: string]: SchemaNode | string | boolean | undefined;
+};
+
+export type LightlyResolveDependencies = {
+  brregLookup: (orgNr: string) => Promise<XmlJsonObject | null>;
+  fregLookup: (ssn: string) => Promise<XmlJsonObject>;
 };
 
 export type ReturnTypeCount = {

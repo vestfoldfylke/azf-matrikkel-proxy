@@ -1,6 +1,6 @@
 import XmlReader from "xml-reader";
 
-import type { XsiType } from "../../types/matrikkel.js";
+import type { LightlyResolveDependencies, XsiType } from "../../types/matrikkel.js";
 import type { XmlJsonContainer, XmlJsonObject, XmlJsonValue } from "../../types/xmlJson.js";
 import { brregByOrgNr } from "../apiCalls/call-brreg.js";
 import { fregBySSN } from "../apiCalls/call-freg.js";
@@ -9,8 +9,14 @@ import { findAllXsiTypesInXml } from "../WSDLClient/WSDLClient.js";
 
 type LightlyResolveContext = {
   xsiTypes: XsiType[];
+  dependencies: LightlyResolveDependencies;
   brregCache: Map<string, XmlJsonObject>;
   fregCache: Map<string, XmlJsonObject>;
+};
+
+const DEFAULT_DEPENDENCIES: LightlyResolveDependencies = {
+  brregLookup: brregByOrgNr,
+  fregLookup: (ssn: string): Promise<XmlJsonObject> => fregBySSN(ssn, false, true)
 };
 
 const ILLEGAL_ADDRESS_GRADINGS: string[] = ["fortrolig", "strengtFortrolig", "klientadresse"];
@@ -26,15 +32,15 @@ const getParentTarget = (parent: XmlJsonContainer | undefined, key: string | und
   return isXmlJsonObject(target) ? target : null;
 };
 
-const resolveJuridiskPerson = async (item: XmlJsonObject, orgNr: string, target: XmlJsonObject | null, brregCache: Map<string, XmlJsonObject>): Promise<void> => {
-  const cachedCompany: XmlJsonObject | undefined = brregCache.get(orgNr);
+const resolveJuridiskPerson = async (context: LightlyResolveContext, item: XmlJsonObject, orgNr: string, target: XmlJsonObject | null): Promise<void> => {
+  const cachedCompany: XmlJsonObject | undefined = context.brregCache.get(orgNr);
   if (cachedCompany) {
     item.brreg = cachedCompany;
     return;
   }
 
   try {
-    const company: XmlJsonObject | null = await brregByOrgNr(orgNr);
+    const company: XmlJsonObject | null = await context.dependencies.brregLookup(orgNr);
     if (!company) {
       if (target) {
         target.avviklet = true;
@@ -47,7 +53,7 @@ const resolveJuridiskPerson = async (item: XmlJsonObject, orgNr: string, target:
       target.avviklet = true;
     }
 
-    brregCache.set(orgNr, company);
+    context.brregCache.set(orgNr, company);
     item.brreg = company;
   } catch (error) {
     const message: string = error instanceof Error ? error.message : String(error);
@@ -81,15 +87,17 @@ const markContactRestrictions = (item: XmlJsonObject, person: XmlJsonObject): vo
   }
 };
 
-const resolveFysiskPerson = async (item: XmlJsonObject, ssn: string, fregCache: Map<string, XmlJsonObject>): Promise<void> => {
-  const cachedPerson: XmlJsonObject | undefined = fregCache.get(ssn);
+const resolveFysiskPerson = async (context: LightlyResolveContext, item: XmlJsonObject, ssn: string): Promise<void> => {
+  const cachedPerson: XmlJsonObject | undefined = context.fregCache.get(ssn);
   if (cachedPerson) {
+    // Every occurrence must get the same restrictions, otherwise confidential addresses leak on repeated persons
     item.freg = cachedPerson;
+    markContactRestrictions(item, cachedPerson);
     return;
   }
 
-  const person: XmlJsonObject = await fregBySSN(ssn, false, true);
-  fregCache.set(ssn, person);
+  const person: XmlJsonObject = await context.dependencies.fregLookup(ssn);
+  context.fregCache.set(ssn, person);
 
   if (!person) {
     return;
@@ -109,9 +117,9 @@ const resolveXsiTypedItem = async (context: LightlyResolveContext, item: XmlJson
 
   const nummer: XmlJsonValue = item.nummer;
   if (type === "JuridiskPerson" && typeof nummer === "string" && nummer) {
-    await resolveJuridiskPerson(item, nummer, getParentTarget(parent, key), context.brregCache);
+    await resolveJuridiskPerson(context, item, nummer, getParentTarget(parent, key));
   } else if (type === "FysiskPerson" && typeof nummer === "string" && nummer) {
-    await resolveFysiskPerson(item, nummer, context.fregCache);
+    await resolveFysiskPerson(context, item, nummer);
   }
 
   const xsiMatch: XsiType | undefined = context.xsiTypes.find((xsiType: XsiType): boolean => xsiType.type === type);
@@ -169,7 +177,11 @@ const lightlyResolve = async (context: LightlyResolveContext, item: XmlJsonValue
  * Resolves just the items that have a specified xsi type, moving the type to _type (and _namespace when known).
  * Persons are enriched with FREG data and businesses with Brreg data.
  */
-export const lightlyResolveMatrikkelResponse = async (rawXML: string, parsedJSON: XmlJsonValue): Promise<XmlJsonValue[] | undefined> => {
+export const lightlyResolveMatrikkelResponse = async (
+  rawXML: string,
+  parsedJSON: XmlJsonValue,
+  dependencies: LightlyResolveDependencies = DEFAULT_DEPENDENCIES
+): Promise<XmlJsonValue[] | undefined> => {
   if (!rawXML || !parsedJSON) {
     return undefined;
   }
@@ -179,6 +191,7 @@ export const lightlyResolveMatrikkelResponse = async (rawXML: string, parsedJSON
   const items: XmlJsonValue[] = Array.isArray(copy) ? copy : [copy];
   const context: LightlyResolveContext = {
     xsiTypes,
+    dependencies,
     brregCache: new Map<string, XmlJsonObject>(),
     fregCache: new Map<string, XmlJsonObject>()
   };
