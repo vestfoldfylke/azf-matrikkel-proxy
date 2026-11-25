@@ -1,0 +1,12 @@
+*.js.map
+*.ts
+*.test.js
+.git*
+.idea
+.vscode
+biome.json
+local.settings.json
+scripts
+tsconfig.json
+/src
+*.test-data.json

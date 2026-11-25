@@ -8,7 +8,16 @@ https://matrikkel.no/matrikkelapi/wsapi/v1/dokumentasjon/index.html
 1. Clone the repo
 2. Run `npm i`
 3. Create a local.settings.json file and add the environment variables
-4. Run `func start`
+4. Run `npm start` (builds the TypeScript to `dist` and starts the Functions host)
+
+## Scripts
+
+| Script             | Description                                                               |
+| ------------------ | ------------------------------------------------------------------------- |
+| `npm run build`    | Compiles TypeScript to `dist` and copies the XML templates and WSDL files |
+| `npm test`         | Builds, runs Biome and the `node:test` tests                              |
+| `npm run lint`     | Runs Biome and type checking                                              |
+| `npm run lint:fix` | Runs Biome with auto fixes                                                |
 
 ## Environment Variables
 

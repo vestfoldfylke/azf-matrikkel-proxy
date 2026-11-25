@@ -1,0 +1,231 @@
+{
+  "soapStoreResponseXml": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns2:getObjectsResponse xmlns:ns2=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/store\" xmlns:ns3=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet\" xmlns:ns4=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain\" xmlns:ns5=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/person\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><ns2:return><ns4:item xsi:type=\"ns3:Grunneiendom\"><ns4:id><ns4:value>1</ns4:value></ns4:id><ns4:metadata><ns4:versjon>3</ns4:versjon></ns4:metadata><ns3:eierforhold><ns3:item xsi:type=\"ns3:TinglystEierforhold\"><ns3:eierId><ns4:value>99</ns4:value></ns3:eierId></ns3:item></ns3:eierforhold></ns4:item><ns4:item xsi:type=\"ns5:JuridiskPerson\"><ns4:id><ns4:value>99</ns4:value></ns4:id><ns5:nummer>987654321</ns5:nummer><ns5:navn>Firma AS</ns5:navn></ns4:item><ns4:item xsi:type=\"ns3:Grunneiendom\"><ns4:id><ns4:value>2</ns4:value></ns4:id><ns3:eierforhold/></ns4:item><ns4:item xsi:type=\"ns3:Grunneiendom\"><ns4:id><ns4:value>3</ns4:value></ns4:id><ns3:eierforhold><ns3:item xsi:type=\"ns3:TinglystEierforhold\"><ns3:andel>1/2</ns3:andel></ns3:item><ns3:item xsi:type=\"ns3:IkkeTinglystEierforhold\"><ns3:andel>1/2</ns3:andel></ns3:item></ns3:eierforhold></ns4:item></ns2:return></ns2:getObjectsResponse></soap:Body></soap:Envelope>",
+  "soapPolygonResponseXml": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><ns3:findMatrikkelenheterResponse xmlns:ns3=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/matrikkelenhet\" xmlns:ns4=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain\"><ns3:return><ns4:item><ns4:value>111</ns4:value></ns4:item><ns4:item><ns4:value>222</ns4:value></ns4:item></ns3:return></ns3:findMatrikkelenheterResponse></soap:Body></soap:Envelope>",
+  "sStoreResponseXml": "<S:Envelope xmlns:S=\"http://schemas.xmlsoap.org/soap/envelope/\"><S:Body><ns2:getObjectsResponse xmlns:ns2=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/store\" xmlns:ns3=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet\" xmlns:ns4=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain\" xmlns:ns5=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/person\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><ns2:return><ns4:item xsi:type=\"ns3:Grunneiendom\"><ns4:id><ns4:value>1</ns4:value></ns4:id><ns4:metadata><ns4:versjon>3</ns4:versjon></ns4:metadata><ns3:eierforhold><ns3:item xsi:type=\"ns3:TinglystEierforhold\"><ns3:eierId><ns4:value>99</ns4:value></ns3:eierId></ns3:item></ns3:eierforhold></ns4:item><ns4:item xsi:type=\"ns5:JuridiskPerson\"><ns4:id><ns4:value>99</ns4:value></ns4:id><ns5:nummer>987654321</ns5:nummer><ns5:navn>Firma AS</ns5:navn></ns4:item><ns4:item xsi:type=\"ns3:Grunneiendom\"><ns4:id><ns4:value>2</ns4:value></ns4:id><ns3:eierforhold/></ns4:item><ns4:item xsi:type=\"ns3:Grunneiendom\"><ns4:id><ns4:value>3</ns4:value></ns4:id><ns3:eierforhold><ns3:item xsi:type=\"ns3:TinglystEierforhold\"><ns3:andel>1/2</ns3:andel></ns3:item><ns3:item xsi:type=\"ns3:IkkeTinglystEierforhold\"><ns3:andel>1/2</ns3:andel></ns3:item></ns3:eierforhold></ns4:item></ns2:return></ns2:getObjectsResponse></S:Body></S:Envelope>",
+  "sPolygonResponseXml": "<S:Envelope xmlns:S=\"http://schemas.xmlsoap.org/soap/envelope/\"><S:Body><ns3:findMatrikkelenheterResponse xmlns:ns3=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/matrikkelenhet\" xmlns:ns4=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain\"><ns3:return><ns4:item><ns4:value>111</ns4:value></ns4:item><ns4:item><ns4:value>222</ns4:value></ns4:item></ns3:return></ns3:findMatrikkelenheterResponse></S:Body></S:Envelope>",
+  "brregCompany": {
+    "organisasjonsnummer": "987654321",
+    "navn": "FIRMA AS"
+  },
+  "expectedStoreRequestBody": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:stor=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/store\" xmlns:dom=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <stor:getObjects>\n      <stor:ids xmlns:ns1=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet\" xmlns:ns2=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/person\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n        <dom:item xsi:type=\"ns1:MatrikkelenhetId\">\n          <dom:value>1</dom:value>\n        </dom:item>\n        <dom:item xsi:type=\"ns2:PersonId\">\n          <dom:value>99</dom:value>\n        </dom:item>\n      </stor:ids>\n      <stor:matrikkelContext>\n        <dom:locale>no_NB</dom:locale>\n        <dom:brukOriginaleKoordinater>false</dom:brukOriginaleKoordinater>\n        <dom:koordinatsystemKodeId>\n          <dom:value>25</dom:value>\n        </dom:koordinatsystemKodeId>\n        <dom:systemVersion>trunk</dom:systemVersion>\n        <dom:klientIdentifikasjon>\n        </dom:klientIdentifikasjon>\n      </stor:matrikkelContext>\n    </stor:getObjects>\n  </soapenv:Body>\n</soapenv:Envelope>",
+  "expectedPolygonRequestBody": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:mat=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/matrikkelenhet\" xmlns:mat1=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet\" xmlns:geom=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/geometri\" xmlns:dom=\"http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <mat:findMatrikkelenheter>\n      <mat:matrikkelenhetsokModel>\n        <mat1:selectionPolygon>\n          <geom:polygon>\n            <geom:koordinatsystemKodeId>\n              <dom:value>25</dom:value>\n            </geom:koordinatsystemKodeId>\n            <geom:ytreAvgrensning>\n              <geom:positions>\n                <geom:item>\n                  <geom:x>10</geom:x>\n                  <geom:y>20</geom:y>\n                  <geom:z>0</geom:z>\n                </geom:item>\n                <geom:item>\n                  <geom:x>30.5</geom:x>\n                  <geom:y>40.5</geom:y>\n                  <geom:z>0</geom:z>\n                </geom:item>\n              </geom:positions>\n            </geom:ytreAvgrensning>\n          </geom:polygon>\n          <geom:koordinatsystemKodeId>\n            <dom:value>25</dom:value>\n          </geom:koordinatsystemKodeId>\n        </mat1:selectionPolygon>\n      </mat:matrikkelenhetsokModel>\n      <mat:matrikkelContext>\n        <dom:locale>no_NB</dom:locale>\n        <dom:brukOriginaleKoordinater>false</dom:brukOriginaleKoordinater>\n        <dom:koordinatsystemKodeId>\n          <dom:value>25</dom:value>\n        </dom:koordinatsystemKodeId>\n        <dom:systemVersion>trunk</dom:systemVersion>\n        <dom:klientIdentifikasjon>\n        </dom:klientIdentifikasjon>\n      </mat:matrikkelContext>\n    </mat:findMatrikkelenheter>\n  </soapenv:Body>\n</soapenv:Envelope>",
+  "expectedSoapResolvedStoreResponse": [
+    {
+      "soap:Envelope": {
+        "$": {
+          "xmlns:soap": "http://schemas.xmlsoap.org/soap/envelope/"
+        },
+        "soap:Body": {
+          "getObjectsResponse": {
+            "$": {
+              "xmlns:ns2": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/store",
+              "xmlns:ns3": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+              "xmlns:ns4": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain",
+              "xmlns:ns5": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/person",
+              "xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance"
+            },
+            "return": {
+              "item": [
+                {
+                  "_type": "Grunneiendom",
+                  "id": {
+                    "value": "1"
+                  },
+                  "metadata": {
+                    "versjon": "3"
+                  },
+                  "eierforhold": {
+                    "item": {
+                      "_type": "TinglystEierforhold",
+                      "eierId": {
+                        "value": "99"
+                      }
+                    }
+                  }
+                },
+                {
+                  "_type": "JuridiskPerson",
+                  "id": {
+                    "value": "99"
+                  },
+                  "nummer": "987654321",
+                  "navn": "Firma AS",
+                  "brreg": {
+                    "organisasjonsnummer": "987654321",
+                    "navn": "FIRMA AS"
+                  }
+                },
+                {
+                  "_type": "Grunneiendom",
+                  "id": {
+                    "value": "2"
+                  },
+                  "eierforhold": ""
+                },
+                {
+                  "_type": "Grunneiendom",
+                  "id": {
+                    "value": "3"
+                  },
+                  "eierforhold": {
+                    "item": [
+                      {
+                        "_type": "TinglystEierforhold",
+                        "andel": "1/2"
+                      },
+                      {
+                        "_type": "IkkeTinglystEierforhold",
+                        "andel": "1/2"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "expectedSoapFlattenedPolygonResponse": [
+    {
+      "soap:Envelope": {
+        "$": {
+          "xmlns:soap": "http://schemas.xmlsoap.org/soap/envelope/"
+        },
+        "soap:Body": {
+          "$": {
+            "xmlns:ns3": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/matrikkelenhet",
+            "xmlns:ns4": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain"
+          },
+          "return": ["111", "222"]
+        }
+      }
+    }
+  ],
+  "expectedSResolvedStoreResponse": [
+    {
+      "getObjectsResponse": {
+        "$": {
+          "xmlns:ns2": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/service/store",
+          "xmlns:ns3": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+          "xmlns:ns4": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain",
+          "xmlns:ns5": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/person",
+          "xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance"
+        },
+        "return": {
+          "item": [
+            {
+              "_type": "Grunneiendom",
+              "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+              "id": {
+                "value": "1"
+              },
+              "metadata": {
+                "versjon": "3"
+              },
+              "eierforhold": {
+                "item": {
+                  "_type": "TinglystEierforhold",
+                  "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+                  "eierId": {
+                    "value": "99"
+                  }
+                }
+              }
+            },
+            {
+              "_type": "JuridiskPerson",
+              "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/person",
+              "id": {
+                "value": "99"
+              },
+              "nummer": "987654321",
+              "navn": "Firma AS",
+              "brreg": {
+                "organisasjonsnummer": "987654321",
+                "navn": "FIRMA AS"
+              }
+            },
+            {
+              "_type": "Grunneiendom",
+              "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+              "id": {
+                "value": "2"
+              },
+              "eierforhold": ""
+            },
+            {
+              "_type": "Grunneiendom",
+              "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+              "id": {
+                "value": "3"
+              },
+              "eierforhold": {
+                "item": [
+                  {
+                    "_type": "TinglystEierforhold",
+                    "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+                    "andel": "1/2"
+                  },
+                  {
+                    "_type": "IkkeTinglystEierforhold",
+                    "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+                    "andel": "1/2"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "expectedSFlattenedStoreResponse": [
+    {
+      "_type": "Grunneiendom",
+      "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+      "id": "1",
+      "eierforhold": {
+        "_type": "TinglystEierforhold",
+        "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+        "eierId": "99"
+      }
+    },
+    {
+      "_type": "JuridiskPerson",
+      "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/person",
+      "id": "99",
+      "nummer": "987654321",
+      "navn": "Firma AS",
+      "brreg": {
+        "organisasjonsnummer": "987654321",
+        "navn": "FIRMA AS"
+      }
+    },
+    {
+      "_type": "Grunneiendom",
+      "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+      "id": "2",
+      "eierforhold": ""
+    },
+    {
+      "_type": "Grunneiendom",
+      "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+      "id": "3",
+      "eierforhold": [
+        {
+          "_type": "TinglystEierforhold",
+          "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+          "andel": "1/2"
+        },
+        {
+          "_type": "IkkeTinglystEierforhold",
+          "_namespace": "http://matrikkel.statkart.no/matrikkelapi/wsapi/v1/domain/matrikkelenhet",
+          "andel": "1/2"
+        }
+      ]
+    }
+  ],
+  "expectedSFlattenedPolygonResponse": ["111", "222"]
+}
