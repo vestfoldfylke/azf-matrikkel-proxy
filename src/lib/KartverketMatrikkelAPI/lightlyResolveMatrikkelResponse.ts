@@ -90,6 +90,7 @@ const resolveFysiskPerson = async (item: XmlJsonObject, ssn: string, fregCache: 
 
   const person: XmlJsonObject = await fregBySSN(ssn, false, true);
   fregCache.set(ssn, person);
+
   if (!person) {
     return;
   }
