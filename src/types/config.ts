@@ -14,9 +14,3 @@ export type BrregConfig = {
   main: string;
   sub: string;
 };
-
-export type MiscConfig = {
-  APIKEY1: string | undefined;
-  APPLICATIONINSIGHTS_CONNECTION_STRING: string | undefined;
-  DEBUG: string | undefined;
-};

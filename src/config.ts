@@ -1,4 +1,4 @@
-import type { BrregConfig, FregConfig, MatrikkelApiConfig, MiscConfig } from "./types/config.js";
+import type { BrregConfig, FregConfig, MatrikkelApiConfig } from "./types/config.js";
 
 export const matrikkelApi: MatrikkelApiConfig = {
   MATRIKKELAPI_BASEURL: process.env.MATRIKKELAPI_BASEURL || "matrikkel base url",
@@ -15,10 +15,4 @@ export const freg: FregConfig = {
 export const brreg: BrregConfig = {
   main: process.env.BRREG_MAIN || "main url",
   sub: process.env.BRREG_SUB || "sub url"
-};
-
-export const misc: MiscConfig = {
-  APIKEY1: process.env.APIKEY1,
-  APPLICATIONINSIGHTS_CONNECTION_STRING: process.env.APPLICATIONINSIGHTS_CONNECTION_STRING,
-  DEBUG: process.env.DEBUG
 };
