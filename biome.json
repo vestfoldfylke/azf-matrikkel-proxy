@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -13,26 +13,28 @@
     "indentStyle": "space",
     "indentWidth": 2,
     "expand": "auto",
-    "includes": [
-      "**",
-      "!node_modules",
-      "!!package.json",
-      "!!**/*.yml",
-      "!!**/*.yaml"
-    ]
+    "includes": ["**", "!dist", "!node_modules"]
   },
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "suspicious": {
+        "noExplicitAny": "warn"
+      },
+      "correctness": {
+        "useImportExtensions": {
+          "options": {
+            "forceJsExtensions": true
+          },
+          "level": "error"
+        }
+      },
+      "style": {
+        "useBlockStatements": "error"
+      }
     },
-    "includes": [
-      "**",
-      "!node_modules",
-      "!!package.json",
-      "!!**/*.yml",
-      "!!**/*.yaml"
-    ]
+    "includes": ["**", "!dist", "!node_modules"]
   },
   "javascript": {
     "formatter": {
@@ -44,14 +46,15 @@
   },
   "overrides": [
     {
-      "includes": ["func*/*.js", "lib/**/*.js"],
+      "includes": ["**", "!dist", "!node_modules"],
       "javascript": {
         "globals": []
       },
       "linter": {
         "rules": {
           "correctness": {
-            "noUnusedVariables": "error"
+            "noUnusedVariables": "error",
+            "noUnusedImports": "error"
           },
           "complexity": {
             "useLiteralKeys": "off"
@@ -60,7 +63,8 @@
             "noUnusedTemplateLiteral": "error",
             "noUselessElse": "error",
             "useCollapsedIf": "error",
-            "useConst": "error"
+            "useConst": "error",
+            "useImportType": "error"
           }
         }
       }
